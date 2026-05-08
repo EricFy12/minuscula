@@ -79,7 +79,7 @@ export default function WineSection() {
               Selecció de vins
               <span className="text-[#E2C09F]"> amb mirada pròpia</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#CDB7A6]/94 md:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#EFE4D4]/85 md:text-lg">
               Una invitació íntima a descobrir la nostra carta: vins elegits per maridar amb calma,
               conversa i cuina de temporada.
             </p>
@@ -97,7 +97,7 @@ export default function WineSection() {
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_14%,rgba(214,174,132,0.24),transparent_42%),linear-gradient(180deg,rgba(44,23,20,0.25)_0%,rgba(22,15,14,0.4)_100%)]" />
 
                 <div className="relative z-10">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#D6AE84]/94">Carta de vins</p>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#F3E6D8]">Carta de vins</p>
                   <p className="mt-2 font-serif text-3xl leading-tight text-[#F6ECE3]">
                     Una selecció pensada per elevar cada servei
                   </p>
@@ -118,7 +118,7 @@ export default function WineSection() {
 
                 <div className="relative z-10 mt-5 grid grid-cols-3 gap-3 text-center">
                   {[
-                    { value: '40+', label: 'Referències' },
+                    { value: '20+', label: 'Referències' },
                     { value: 'Pròpia', label: 'Mirada' },
                     { value: 'Fàcil', label: 'Maridatge' },
                   ].map((item) => (
@@ -150,7 +150,7 @@ export default function WineSection() {
                     whileHover={{ y: -2 }}
                     viewport={{ once: true, margin: '-80px' }}
                     transition={{ duration: 0.62, delay: index * 0.08, ease: 'easeInOut' }}
-                    className="interactive-card group rounded-2xl border border-[rgba(214,174,132,0.18)] bg-[rgba(44,23,20,0.82)] p-5 shadow-[0_16px_34px_rgba(6,4,4,0.34)]"
+                    className="interactive-card group rounded-2xl border border-[#B8795B]/20 bg-[rgba(59,30,24,0.34)] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D6A98C]/30 hover:bg-[rgba(74,36,28,0.4)]"
                   >
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                       <div className="relative overflow-hidden rounded-xl">
@@ -167,12 +167,11 @@ export default function WineSection() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
-                            <p className="text-[11px] uppercase tracking-[0.16em] text-[#D6AE84]">{wine.profile}</p>
-                            <h3 className="mt-1 font-serif text-3xl text-[#F6ECE3]">{wine.name}</h3>
+                            <p className="text-[11px] uppercase tracking-[0.16em] text-[#D6A98C]">{wine.profile}</p>
+                            <h3 className="mt-1.5 font-serif text-3xl text-[#FFF4E6]">{wine.name}</h3>
                           </div>
-                          <p className="font-serif text-2xl text-[#E0B48F]">{wine.price}</p>
                         </div>
-                        <p className="mt-2 text-sm leading-relaxed text-[#CDB7A6]/94">{wine.note}</p>
+                        <p className="mt-3 text-sm leading-relaxed text-[#F3E6D8]/80">{wine.note}</p>
                       </div>
                     </div>
                   </motion.article>
@@ -184,10 +183,10 @@ export default function WineSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.62, delay: 0.16, ease: 'easeInOut' }}
-                className="interactive-card mt-8 rounded-xl border border-[rgba(214,174,132,0.18)] bg-[rgba(44,23,20,0.82)] p-6 shadow-[0_14px_30px_rgba(6,4,4,0.3)]"
+                className="interactive-card mt-8 rounded-xl border border-[#B8795B]/20 bg-[rgba(59,30,24,0.32)] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D6A98C]/30 hover:bg-[rgba(74,36,28,0.38)]"
               >
-                <p className="text-[#CDB7A6]/95">
-                  Si vols, t&apos;ajudem a escollir una ampolla que encaixi amb els plats i el ritme de la taula.
+                <p className="text-[#F3E6D8]/80">
+                  Descobreix la nostra selecció completa de vins, pensada per acompanyar cada plat i cada moment.
                 </p>
                 <a
                   href="/vins"

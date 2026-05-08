@@ -25,8 +25,7 @@ export default function FeaturedDishes() {
             <p className="mb-3 text-xs uppercase tracking-[0.3em] text-terracotta">Recomanacions</p>
             <h2 className="font-serif text-4xl text-[#f5ece4] md:text-6xl">Recomanacions del xef</h2>
             <p className="mt-4 max-w-2xl text-[#d6c2b3]/92">
-              Plats seleccionats per obrir gana i explicar el caràcter de la casa.
-              Una mostra viva abans d&apos;entrar a la carta completa.
+              Plats seleccionats per la xef. Una mostra viva de La Minúscula.
             </p>
           </div>
           <a
@@ -55,14 +54,14 @@ export default function FeaturedDishes() {
                 whileHover={{ scale: 1.025 }}
                 transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#160f0e]/78 via-[#211714]/28 to-transparent transition-opacity duration-500 group-hover:opacity-95" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent transition-opacity duration-500 group-hover:opacity-95" />
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(201,138,105,0.18),transparent_44%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
               <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                <p className="text-xs uppercase tracking-[0.2em] text-[#d6ae84]">{featuredDish.category}</p>
-                <h3 className="mt-2 font-serif text-4xl text-[#f5ece4] md:text-5xl">{featuredDish.name}</h3>
-                <p className="mt-3 max-w-lg text-[#e3d0c0]/92">{featuredDish.description}</p>
-                <motion.span className="mt-4 inline-block text-sm uppercase tracking-[0.16em] text-[#f0dfcb]" whileHover={{ x: 3 }}>
+                <p className="text-xs uppercase tracking-[0.24em] text-[#f2c89d] drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">{featuredDish.category}</p>
+                <h3 className="mt-2 font-serif text-4xl text-[#fff3e8] drop-shadow-[0_4px_14px_rgba(0,0,0,0.62)] md:text-5xl">{featuredDish.name}</h3>
+                <p className="mt-3 max-w-lg text-[#fff1e3]/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.56)]">{featuredDish.description}</p>
+                <motion.span className="mt-4 inline-block text-sm uppercase tracking-[0.16em] text-[#fff0de] drop-shadow-[0_2px_8px_rgba(0,0,0,0.56)]" whileHover={{ x: 3 }}>
                   Descobrir
                 </motion.span>
               </div>

@@ -6,7 +6,7 @@ import {
   type WineCategoryKey,
 } from '../data/wines';
 
-const categoryOrder: WineCategoryKey[] = ['blancs', 'negres', 'rosats'];
+const categoryOrder: WineCategoryKey[] = ['blancs', 'negres', 'rosats', 'escumosos'];
 
 const bottleVariants = {
   initial: (direction: number) => ({
@@ -49,9 +49,17 @@ export default function VinsPage() {
   const shouldReduceMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<WineCategoryKey>('blancs');
   const [direction, setDirection] = useState(1);
+  const [showAllByCategory, setShowAllByCategory] = useState<Record<WineCategoryKey, boolean>>({
+    blancs: false,
+    negres: false,
+    rosats: false,
+    escumosos: false,
+  });
 
   const activeMeta = useMemo(() => wineCategoryMeta[activeCategory], [activeCategory]);
   const activeWines = wines[activeCategory];
+  const showAll = showAllByCategory[activeCategory];
+  const displayedWines = showAll ? activeWines : activeWines.slice(0, 3);
 
   const handleCategoryChange = (nextCategory: WineCategoryKey) => {
     if (nextCategory === activeCategory) return;
@@ -143,9 +151,7 @@ export default function VinsPage() {
         </motion.div>
 
         <section className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:items-start">
-          <div className="relative overflow-hidden rounded-[30px] border border-[rgba(214,174,132,0.16)] bg-[linear-gradient(165deg,rgba(43,29,25,0.85)_0%,rgba(29,20,18,0.72)_100%)] p-6 shadow-[0_26px_54px_rgba(8,5,4,0.44)] md:p-8">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_48%_12%,rgba(214,174,132,0.2),transparent_44%)]" />
-
+          <div className="relative overflow-hidden rounded-[30px] border border-[rgba(214,174,132,0.16)] p-6 md:p-8">
             <div className="relative z-10">
               <p
                 className="text-xs uppercase tracking-[0.16em]"
@@ -168,13 +174,6 @@ export default function VinsPage() {
                 exit="exit"
                 className="relative z-10 mt-6"
               >
-                <div
-                  className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-                  style={{
-                    background: `radial-gradient(circle, ${activeMeta.accent}24 0%, rgba(22,15,14,0) 72%)`,
-                  }}
-                />
-
                 <div className="mx-auto flex min-h-[455px] w-full max-w-[360px] items-center justify-center md:min-h-[500px]">
                   <motion.img
                     src={activeMeta.bottleImage}
@@ -220,7 +219,7 @@ export default function VinsPage() {
                 exit="exit"
                 className="mt-5"
               >
-                {activeWines.map((wine, index) => (
+                {displayedWines.map((wine, index) => (
                   <motion.li
                     key={wine.id}
                     initial={{ opacity: 0, y: 14 }}
@@ -233,20 +232,16 @@ export default function VinsPage() {
                     className="group border-b border-[rgba(214,174,132,0.14)] py-5 last:border-b-0"
                   >
                     <article className="transition-transform duration-500 ease-in-out group-hover:-translate-y-0.5">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="flex flex-wrap items-start gap-3">
                         <h3 className="font-serif text-[2rem] leading-[1] text-[#F6ECE3]">
-                          {wine.name}
+                          {wine.name} {wine.vintage ? wine.vintage : ''}
                         </h3>
-                        <p className="font-serif text-2xl text-[#E2C09F]">{wine.price}</p>
                       </div>
 
                       <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-[#CDB7A6]/94">
-                        {wine.vintage} · {wine.region} · {wine.grape}
+                        {wine.producer} · {wine.location} · {wine.appellation}
                       </p>
-
-                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#CDB7A6]/92 md:text-base">
-                        {wine.description}
-                      </p>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#F3E6D8]/84 md:text-base">{wine.grapes}</p>
 
                       <span
                         className="mt-3 block h-px w-0 transition-all duration-500 ease-in-out group-hover:w-20"
@@ -257,6 +252,23 @@ export default function VinsPage() {
                 ))}
               </motion.ul>
             </AnimatePresence>
+
+            {activeWines.length > 3 && (
+              <div className="mt-6">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setShowAllByCategory((prev) => ({
+                      ...prev,
+                      [activeCategory]: !prev[activeCategory],
+                    }))
+                  }
+                  className="rounded-full border border-[rgba(214,174,132,0.36)] bg-[rgba(214,174,132,0.1)] px-5 py-2 text-xs uppercase tracking-[0.14em] text-[#F3E6D8]/90 transition-all duration-300 hover:border-[rgba(214,174,132,0.58)] hover:bg-[rgba(214,174,132,0.16)]"
+                >
+                  {showAll ? 'Mostrar selecció reduïda' : 'Veure tota la carta d aquesta secció'}
+                </button>
+              </div>
+            )}
           </div>
         </section>
       </section>

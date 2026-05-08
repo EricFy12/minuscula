@@ -4,6 +4,7 @@ import './App.css';
 
 import Navbar from './components/Navbar';
 import Footer from './sections/Footer';
+import { ExperienceModal, type ExperienceId } from './sections/Experiences';
 
 import HomePage from './pages/HomePage';
 import CartaPage from './pages/CartaPage';
@@ -84,6 +85,7 @@ function App() {
   const [showContent, setShowContent] = useState(false);
   const [currentPath, setCurrentPath] = useState(getCurrentPath);
   const [currentHash, setCurrentHash] = useState(window.location.hash);
+  const [activeExperienceId, setActiveExperienceId] = useState<ExperienceId | null>(null);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -174,10 +176,22 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [showContent, currentPath, currentHash]);
 
+  const openExperienceModal = (experienceId: ExperienceId) => {
+    setActiveExperienceId(experienceId);
+  };
+
+  const closeExperienceModal = () => {
+    setActiveExperienceId(null);
+  };
+
+  const openReservationModal = () => {
+    openExperienceModal('reserva-habitual');
+  };
+
   const activePage = useMemo(() => {
-    if (currentPath === '/carta') return <CartaPage />;
+    if (currentPath === '/carta') return <CartaPage onOpenReservation={openReservationModal} />;
     if (currentPath === '/vins') return <VinsPage />;
-    return <HomePage />;
+    return <HomePage onOpenExperience={openExperienceModal} onOpenReservation={openReservationModal} />;
   }, [currentPath]);
 
   const handleLoadingComplete = () => {
@@ -198,9 +212,20 @@ function App() {
           transition={{ duration: 0.5 }}
           className="relative"
         >
-          <Navbar currentPath={currentPath} />
+          <Navbar currentPath={currentPath} onOpenReservation={openReservationModal} />
           {activePage}
-          <Footer />
+          <Footer
+            onOpenReservation={openReservationModal}
+            variant={currentPath === '/vins' ? 'dark' : 'light'}
+          />
+          <AnimatePresence>
+            {activeExperienceId && (
+              <ExperienceModal
+                activeId={activeExperienceId}
+                onClose={closeExperienceModal}
+              />
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </>

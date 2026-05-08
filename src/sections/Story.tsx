@@ -28,7 +28,7 @@ export default function Story() {
     offset: ['start end', 'end start'],
   });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
 
   return (
     <section
@@ -50,9 +50,9 @@ export default function Story() {
           >
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#d6ae84]/20 shadow-[0_24px_48px_rgba(12,8,7,0.28)]">
               <motion.img
-                src="/images/hero-atmosfera.jpg"
+                src="/images/interior restaurante.jpeg"
                 alt="Ambient de taula a La Minúscula"
-                className="h-full w-full object-cover"
+                className="h-[108%] w-full object-cover object-top"
                 style={{ y: imageY }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#211714]/48 via-[#2a1d18]/16 to-transparent" />

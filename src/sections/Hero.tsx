@@ -6,7 +6,11 @@ import {
   useTransform,
 } from 'framer-motion';
 
-export default function Hero() {
+export default function Hero({
+  onOpenReservation,
+}: {
+  onOpenReservation?: () => void;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -105,9 +109,13 @@ export default function Hero() {
               transition={{ duration: 0.58, delay: 0.3 }}
               className="mt-10 flex flex-wrap gap-3"
             >
-              <a href="/#contacte" className="btn-primary shadow-[0_14px_30px_rgba(110,59,41,0.34)]">
+              <button
+                type="button"
+                onClick={onOpenReservation}
+                className="btn-primary shadow-[0_14px_30px_rgba(110,59,41,0.34)]"
+              >
                 Reservar
-              </a>
+              </button>
               <a
                 href="/carta"
                 className="btn-secondary border-[#f0dcc2]/40 bg-[#2a1f1b]/52 text-[#fff4e5] hover:bg-[#342722]"

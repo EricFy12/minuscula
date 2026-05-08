@@ -42,9 +42,8 @@ export const menuCategories: MenuCategory[] = [
       },
       {
         id: 'carxofes-confitades',
-        name: "Carxofes confitades amb oli d'herbes (ideal per compartir)",
-        description:
-          'Carxofes tendres confitades lentament en oli d’oliva, acabades amb sal Maldon i emulsió d’herbes aromàtiques.',
+        name: 'Carxofes confitades',
+        description: 'Carxofes confitades, arrebosades i fregides, acompanyades de mel i codony.',
         price: '10,00 €',
       },
       {
@@ -222,10 +221,10 @@ export const chefRecommendations: ChefRecommendation[] = [
   },
   {
     id: 'rape-baixa-llagosti',
-    name: 'Rape a baja temperatura relleno de langostino con milhojas de patatas y gamba',
+    name: 'Rap a baixa temperatura',
     category: 'Peix',
-    description: 'Rap a baixa temperatura farcit de llagostí',
-    image: '/images/calamar cucscus.jpeg',
+    description: 'Una explosió de sabor, amb el nostre rap fresc i tendre, farcit de llagostins, amb milfulls de patata, gamba, i una salsa suau de marisc.',
+    image: '/images/rap farcit.jpeg',
   },
   {
     id: 'ceviche',

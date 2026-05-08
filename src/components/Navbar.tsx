@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 type NavbarProps = {
   currentPath: string;
+  onOpenReservation?: () => void;
 };
 
 type NavLink = {
@@ -17,7 +18,7 @@ function normalizePath(path: string) {
   return path.endsWith('/') ? path.slice(0, -1) : path;
 }
 
-export default function Navbar({ currentPath }: NavbarProps) {
+export default function Navbar({ currentPath, onOpenReservation }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const normalizedPath = normalizePath(currentPath);
@@ -43,7 +44,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
         isActive: normalizedPath === '/vins',
       },
       { name: 'Experiències', href: sectionHref('experiencies') },
-      { name: 'Espai', href: sectionHref('espai') },
+      { name: 'Nosaltres', href: sectionHref('espai') },
       { name: 'Contacte', href: sectionHref('contacte') },
     ],
     [normalizedPath],
@@ -84,7 +85,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
               <img
                 src="/images/logo-la-miniscula.png"
                 alt="La Minúscula"
-                className="h-10 w-10 rounded-full object-contain shadow-[0_7px_16px_rgba(0,0,0,0.35)] md:h-[2.95rem] md:w-[2.95rem]"
+                className="h-10 w-10 rounded-full bg-[#ece2d5] object-contain shadow-[0_7px_16px_rgba(0,0,0,0.35)] md:h-[2.95rem] md:w-[2.95rem]"
               />
               <span className="font-serif text-[1.72rem] leading-none text-[#F6EEE6] drop-shadow-[0_2px_12px_rgba(0,0,0,0.42)]">
                 La <span className="text-gold">Minúscula</span>
@@ -116,12 +117,13 @@ export default function Navbar({ currentPath }: NavbarProps) {
             </div>
 
             <div className="hidden md:block">
-              <a
-                href={sectionHref('contacte')}
+              <button
+                type="button"
+                onClick={onOpenReservation}
                 className="inline-flex items-center justify-center rounded-full border border-[#D6AE84]/42 bg-[linear-gradient(135deg,#B87353_0%,#9F5F45_100%)] px-5 py-2.5 text-[0.77rem] font-semibold uppercase tracking-[0.12em] text-[#FDF2E6] shadow-[0_12px_28px_rgba(91,48,33,0.34)] transition-all duration-300 hover:-translate-y-[1px] hover:border-[#E0BC97]/55 hover:bg-[linear-gradient(135deg,#C98A69_0%,#A8674C_100%)] hover:shadow-[0_18px_34px_rgba(91,48,33,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0BC97]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[rgba(26,18,15,0.9)]"
               >
                 Reservar
-              </a>
+              </button>
             </div>
 
             <button
@@ -165,16 +167,19 @@ export default function Navbar({ currentPath }: NavbarProps) {
                   {link.name}
                 </motion.a>
               ))}
-              <motion.a
-                href={sectionHref('contacte')}
+              <motion.button
+                type="button"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.54 }}
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenReservation?.();
+                }}
                 className="mt-2 inline-flex items-center justify-center rounded-full border border-[#D6AE84]/42 bg-[linear-gradient(135deg,#B87353_0%,#9F5F45_100%)] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FDF2E6] shadow-[0_12px_28px_rgba(91,48,33,0.34)] transition-all duration-300 hover:border-[#E0BC97]/55 hover:bg-[linear-gradient(135deg,#C98A69_0%,#A8674C_100%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0BC97]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[rgba(26,18,15,0.9)]"
               >
                 Reservar
-              </motion.a>
+              </motion.button>
             </div>
           </motion.div>
         )}

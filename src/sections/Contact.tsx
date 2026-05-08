@@ -6,23 +6,23 @@ const contactInfo = [
   {
     icon: MapPin,
     title: 'Adreça',
-    content: '[PENDENT] Carrer i número, 17258 L\'Estartit (Girona)',
+    content: "Passeig Molinet, 5, 17258 L'Estartit, Girona.",
   },
   {
     icon: Clock,
     title: 'Horaris',
-    content: '[PENDENT] Dimecres - Diumenge: 13:00 - 15:30 / 19:30 - 22:30',
-    subContent: '[PENDENT] Dilluns i dimarts: tancat',
+    content: 'Dimecres - Diumenge: 13:00 - 15:30 / 19:00 - 22:30',
+    subContent: 'Dilluns i dimarts: tancat',
   },
   {
     icon: Phone,
     title: 'Telèfon',
-    content: '[PENDENT] +34 XXX XX XX XX',
+    content: '+34 123 45 67 89',
   },
   {
     icon: Mail,
     title: 'Email',
-    content: '[PENDENT] reserves@la-miniscula.cat',
+    content: 'restaurantlaminuscula@gmail.com',
   },
 ];
 
@@ -85,11 +85,11 @@ export default function Contact() {
               transition={{ duration: 0.5, delay: 0.55 }}
               className="mt-10 flex flex-wrap gap-3"
             >
-              <a href="tel:+34000000000" className="btn-primary inline-flex items-center gap-2">
+              <a href="tel:+34123456789" className="btn-primary inline-flex items-center gap-2">
                 <Phone className="h-4 w-4" />
                 Trucar per reservar
               </a>
-              <a href="mailto:reserves@la-miniscula.cat" className="btn-secondary inline-flex items-center gap-2">
+              <a href="mailto:restaurantlaminuscula@gmail.com" className="btn-secondary inline-flex items-center gap-2">
                 <Mail className="h-4 w-4" />
                 Escriure email
               </a>
@@ -104,7 +104,7 @@ export default function Contact() {
           >
             <div className="relative overflow-hidden rounded-2xl border border-[#d0bea8] shadow-soft">
               <img
-                src="/images/restaurante-interior.jpg"
+                src="/images/terrasa 2.png"
                 alt="Interior càlid de La Minúscula"
                 className="aspect-[3/4] w-full object-cover"
               />
@@ -119,7 +119,7 @@ export default function Contact() {
                 <div>
                   <p className="font-medium">Reserva recomanada</p>
                   <p className="text-sm text-ink-muted">
-                    [PENDENT] Indica si prefereixes interior, terrassa o necessites
+                    Indica si prefereixes interior, terrassa o necessites
                     adaptar al·lèrgies i intoleràncies.
                   </p>
                 </div>

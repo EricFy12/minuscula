@@ -21,7 +21,7 @@ section {
 }
 
 img {
-  background-color: #ece2d5;
+  background-color: transparent;
 }
 
 img[src] {
